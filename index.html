@@ -59,7 +59,7 @@ svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;u
 <div class="head"><h1>Un parcours d’art <span>jusqu’aux nouveaux ateliers de l’armement</span></h1><p>Quand l’art et l’industrie se rencontrent</p></div>
 <div class="chips" id="chips"></div>
 <div class="list" id="list"></div>
-<div class="foot">Une déambulation artistique à travers un parcours piéton de 25 sculptures sur le port-vieux, depuis le Parvis de l’Église jusqu’aux Nouveaux Ateliers de l’Armement. Accessible aux personnes à mobilité réduite.</div>
+<div class="foot">Une déambulation artistique à travers un parcours piéton de 27 sculptures majeures depuis le Parvis de l’Église jusqu’aux Nouveaux Ateliers de l’Armement. Accessible aux personnes à mobilité réduite.</div>
 <div class="card" id="card"></div>
 </aside>
 <div class="map" id="mapbox">
@@ -120,9 +120,9 @@ svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;u
 const $=s=>document.querySelector(s);
 const A={SC:{n:"Steve Chaudanson",c:"#1f9d8a"},CC:{n:"Christian Champin",c:"#d4a02a"},AM:{n:"Alex et Manon",s:"Manon Perrier et Alex Guilmard",c:"#e0634f"}};
 // img : photo de l’œuvre (data URI) · desc : texte de présentation
-const W=[[1,"La compagnie Segundovia","CC"],[2,"Ginette","CC"],[3,"Hassan","AM"],[4,"Takanetoyer","CC"],[5,"Ciel","AM"],[5,"Atlantes","AM"],[6,"Volonté","AM"],[7,"Liberty","SC"],[8,"Mégalodon","SC"],[9,"Hippocampe","SC"],[10,"Panthère","SC"],[11,"Raie Manta","SC"],[12,"Corto Maltesse","AM"],[13,"Solaire","AM"],[14,"Force tranquille","AM"],[15,"Totem","AM"],[16,"Mémento Mori","AM"],[17,"Onde","AM"],[18,"Victoire","AM"],[19,"Mirage","AM"],[20,"La plume et l’épée","AM"],[21,"Geîsha","AM"],[22,"Esquive","AM"],[23,"Couvre feu","CC"],[24,"Subko","CC"],[25,"Benko","CC"]].map(([n,t,a])=>({n,t,a,img:"",desc:""}));
+const W=[[1,"La compagnie Segundovia","CC"],[2,"Beunio","CC"],[3,"Ginette","CC"],[4,"Hassan","CC"],[5,"Takanetoyer","CC"],[6,"Ciel","AM"],[7,"Atlantes","AM"],[8,"Volonté","AM"],[9,"Liberty","SC"],[10,"Mégalodon","SC"],[11,"Hippocampe","SC"],[12,"Panthère","SC"],[13,"Raie Manta","SC"],[14,"Corto Maltesse","AM"],[15,"Solaire","AM"],[16,"Force tranquille","AM"],[17,"Totem","AM"],[18,"Mémento Mori","AM"],[19,"Onde","AM"],[20,"Victoire","AM"],[21,"Mirage","AM"],[22,"La plume et l’épée","AM"],[23,"Geîsha","AM"],[24,"Esquive","AM"],[25,"Couvre feu","CC"],[26,"Subko","CC"],[27,"Benko","CC"]].map(([n,t,a])=>({n,t,a,img:"",desc:""}));
 // positions mesurées au pixel sur le PDF (repère 1316 × 909)
-const P={1:[728.5,287.3],2:[475.3,554.6],3:[496.5,660.8],4:[556.5,666.9],5:[840.7,556.9],6:[906.5,558],7:[996.8,557.8],8:[1063.2,559.2],9:[1095.7,615.8],10:[1007.4,607.9],11:[1103.5,648.5],12:[1059.8,680.3],13:[1103.4,700.4],14:[1092.5,669.5],15:[1127.9,669.8],16:[1153.3,669.8],17:[1172.4,707.4],18:[1132,721.6],19:[1191.6,739.5],20:[1170.4,769.1],21:[1121.4,765.5],22:[1212.9,769],23:[749.8,589.5],24:[647.7,618.6],25:[586.9,629.2]};
+const P={1:[726.4,287.4],2:[521.9,363.4],3:[477.4,554.4],4:[496.9,658.9],5:[554.4,666.9],6:[842.9,557.9],7:[895.9,559.4],8:[952.9,558.9],9:[988.4,557.4],10:[1063.9,559.9],11:[1009.4,608.4],12:[1097.9,616.4],13:[1107.4,643.4],14:[1061.9,681.4],15:[1105.4,701.4],16:[1094.9,670.4],17:[1130.4,670.4],18:[1155.4,670.9],19:[1174.9,707.9],20:[1134.4,721.9],21:[1193.9,738.9],22:[1172.9,769.4],23:[1123.9,765.4],24:[1215.4,769.4],25:[751.9,589.4],26:[649.9,618.9],27:[588.9,630.4]};
 const X0=283,IW=1133,Y0=-100,IH=1109;
 const MK={},mks=$("#mks");
 for(const n in P){const el=document.createElementNS("http://www.w3.org/2000/svg","g");el.setAttribute("class","mk");el.innerHTML='<circle class="pl" r="12"/><circle class="rg" r="15"/><circle class="d" r="10.5"/><text>'+n+'</text>';mks.appendChild(el);MK[n]=el}
@@ -199,12 +199,12 @@ function renderList(){
 function open(i){
   if(i<0)return;cur=i;hov=null;const w=W[i],a=A[w.a],sib=W.map((x,j)=>({x,j})).filter(o=>o.x.n==w.n&&o.j!=i);
   const[x,y]=P[w.n];tween({cx:x,cy:y,w:Math.min(v.w,280)});paint();
-  const inAt=w.n>=5&&w.n<=22;
+  const inAt=w.n>=6&&w.n<=24;
   $("#card").innerHTML=`<div class="ph">${w.img?`<img src="${w.img}" alt="${w.t}">`:`<div><div class="big">${w.n}</div>Photo à venir</div>`}<button class="back" id="bk">← Liste</button></div>
   <div class="body"><span class="by"><i style="background:${a.c}"></i>${a.n}</span><h2>${w.t}</h2>
   ${sib.map(o=>`<div class="sib"><button class="chip" data-j="${o.j}">Aussi au n°${w.n} : ${o.x.t}</button></div>`).join("")}
   <p>${w.desc||"<span style='color:var(--mute)'>Description à venir.</span>"}</p>
-  <dl class="meta"><dt>Numéro</dt><dd>${w.n} / 25</dd><dt>Auteur${a.s?"s":""}</dt><dd>${a.s||a.n}</dd><dt>Lieu</dt><dd>${inAt?"Nouveaux Ateliers de l’Armement":"Port-vieux"}</dd></dl></div>
+  <dl class="meta"><dt>Numéro</dt><dd>${w.n} / 27</dd><dt>Auteur${a.s?"s":""}</dt><dd>${a.s||a.n}</dd><dt>Lieu</dt><dd>${inAt?"Nouveaux Ateliers de l’Armement":"Port-vieux"}</dd></dl></div>
   <div class="nav"><button id="pv">← Préc.</button><button class="go" id="nx">Suiv. →</button></div>`;
   $("#bk").onclick=closeCard;$("#pv").onclick=()=>open((cur+W.length-1)%W.length);$("#nx").onclick=()=>open((cur+1)%W.length);
   document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>open(+b.dataset.j));
@@ -216,7 +216,7 @@ addEventListener("keydown",e=>{
   if(e.key=="ArrowRight")open((cur+1)%W.length);else if(e.key=="ArrowLeft")open((cur+W.length-1)%W.length);else if(e.key=="Escape")closeCard();
 });
 renderList();size();v=VIEWS.full();clampV();apply();paint();
-const h0=parseInt(location.hash.slice(1));if(h0>=1&&h0<=25)open(W.findIndex(w=>w.n==h0));
+const h0=parseInt(location.hash.slice(1));if(h0>=1&&h0<=27)open(W.findIndex(w=>w.n==h0));
 </script>
 </body>
 </html>
