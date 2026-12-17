@@ -50,6 +50,10 @@ svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;u
 .ctl button,.views button{border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit}
 .ctl button{width:42px;height:42px;border-radius:12px;font-size:20px}
 .views{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:3}.views button{padding:8px 13px;border-radius:99px;font-size:12.5px;font-weight:700}.views button:hover,.ctl button:hover{background:var(--navy);color:#fff}
+.fac .in{filter:drop-shadow(0 1px 2px rgba(20,36,63,.35));animation:pop .7s cubic-bezier(.34,1.56,.64,1) 1.6s backwards}
+.legend{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;gap:12px;padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--panel,#fff) 92%,transparent);border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,36,63,.12);font-size:12px;font-weight:600;color:var(--ink);backdrop-filter:blur(6px)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{position:static;width:18px;height:18px;cursor:inherit}
+@media(max-width:800px){.legend{left:10px;bottom:10px;font-size:11px;padding:5px 10px;gap:9px}.legend svg{width:15px;height:15px}}
 /* — fluidité — */
 .mk{transition:opacity .4s ease}.mk .d{transition:fill .3s ease}.mk .rg{transition:opacity .3s ease}
 .mk .in{transition:transform .38s cubic-bezier(.34,1.56,.64,1);animation:pop .7s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:var(--dl,0s)}
@@ -129,7 +133,7 @@ svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;u
 <div class="chips" id="chips"></div>
 <div class="list" id="list"></div>
 <section class="hours" id="hours" aria-labelledby="hh"><h2 id="hh">Horaires d’ouverture</h2><ul id="hl"></ul><p>Fermé lundi, mardi et jeudi</p></section>
-<div class="rivets" aria-hidden="true"></div><div class="foot">Une déambulation artistique à travers un parcours piéton de 27 sculptures majeures depuis le Parvis de l’Église jusqu’aux Nouveaux Ateliers de l’Armement. Accessible aux personnes à mobilité réduite.<em>⚓ Grues, coques et rivets : un clin d’œil aux chantiers navals de La Ciotat, qui ont fait vivre ce port.</em></div>
+<div class="rivets" aria-hidden="true"></div><div class="foot">Une déambulation artistique à travers un parcours piéton de 27 sculptures majeures depuis le Parvis de l’Église jusqu’aux Nouveaux Ateliers de l’Armement. Accessible aux personnes à mobilité réduite (accès PMR indiqué sur le plan, près de Corto Maltesse). Toilettes sur place.<em>⚓ Grues, coques et rivets : un clin d’œil aux chantiers navals de La Ciotat, qui ont fait vivre ce port.</em></div>
 <div class="card" id="card"></div>
 </aside>
 <div class="map" id="mapbox">
@@ -217,6 +221,7 @@ svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;u
 </g>
 <g id="mks"></g></svg>
 <div class="views"><button data-v="full">Plan complet</button><button data-v="quai">Quai</button><button data-v="ateliers">Ateliers</button></div>
+<div class="legend" aria-label="Légende"><span><svg viewBox="-11 -11 22 22" aria-hidden="true"><rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#1d5bb8" stroke="#fff" stroke-width="1.8"/><circle cx="0.6" cy="-6" r="1.7" fill="#fff"/><path d="M.4-3.6v4.3h4.1l1.8 4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.5-1.1a4.4 4.4 0 1 0 5.6 5.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>Accès PMR</span><span><svg viewBox="-11 -11 22 22" aria-hidden="true"><rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#17325b" stroke="#fff" stroke-width="1.8"/><text y=".6" fill="#fff" font-size="8.6" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Inter,Arial,sans-serif" letter-spacing=".2">WC</text></svg>WC</span></div>
 <div class="ctl"><button id="zi" aria-label="Zoom avant">+</button><button id="zo" aria-label="Zoom arrière">−</button></div>
 <div class="tip" id="tip"></div>
 </div>
@@ -243,6 +248,11 @@ const X0=283,IW=1133,Y0=-100,IH=1109;
 const MK={},mks=$("#mks");
 $("#map defs").insertAdjacentHTML("beforeend",Object.entries(A).map(([k,a])=>`<radialGradient id="g${k}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${a.l}"/><stop offset="1" stop-color="${a.c}"/></radialGradient>`).join(""));
 for(const n in P){const el=document.createElementNS("http://www.w3.org/2000/svg","g");el.setAttribute("class","mk");el.innerHTML='<g class="in" style="--dl:'+(.25+n*.045).toFixed(2)+'s"><circle class="pl" r="12"/><circle class="rg" r="15"/><circle class="d" r="10.5"/><text>'+n+'</text></g>';mks.appendChild(el);MK[n]=el}
+// équipements : accès PMR et toilettes (positions dans le plan)
+const FAC={pmr:[1001,716],wc:[984,670]};
+const FACI={pmr:{t:"Accès PMR",svg:`<rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#1d5bb8" stroke="#fff" stroke-width="1.8"/><circle cx="0.6" cy="-6" r="1.7" fill="#fff"/><path d="M.4-3.6v4.3h4.1l1.8 4.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.5-1.1a4.4 4.4 0 1 0 5.6 5.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`},wc:{t:"Toilettes (WC)",svg:`<rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#17325b" stroke="#fff" stroke-width="1.8"/><text y=".6" fill="#fff" font-size="8.6" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Inter,Arial,sans-serif" letter-spacing=".2">WC</text>`}};
+const FK={};
+for(const f in FAC){const el=document.createElementNS("http://www.w3.org/2000/svg","g");el.setAttribute("class","fac");el.setAttribute("role","img");el.setAttribute("aria-label",FACI[f].t);el.innerHTML=`<title>${FACI[f].t}</title><g class="in">${FACI[f].svg}</g>`;mks.insertBefore(el,mks.firstChild);FK[f]=el}
 const rsc=()=>Math.min(24,Math.max(cw<600?7:9.5,10.5*cw/v.w*.9+3));
 const box=$("#mapbox"),svg=$("#map"),tip=$("#tip"),side=$("#side");
 let cw=1,ch=1,v={cx:X0+IW/2,cy:IH/2,w:IW},cur=null,hov=null,flt=null;
@@ -272,7 +282,7 @@ function step(n){
   apply();
 }
 function stopCam(){tg={...v};vel.x=vel.y=0;anc=null}
-function apply(){const h=v.w*ch/cw;svg.setAttribute("viewBox",`${v.cx-v.w/2} ${v.cy-h/2} ${v.w} ${h}`);const k=rsc()*v.w/cw/10.5;for(const n in MK)MK[n].setAttribute("transform",`translate(${P[n][0]} ${P[n][1]}) scale(${k})`)}
+function apply(){const h=v.w*ch/cw;svg.setAttribute("viewBox",`${v.cx-v.w/2} ${v.cy-h/2} ${v.w} ${h}`);const k=rsc()*v.w/cw/10.5;for(const n in MK)MK[n].setAttribute("transform",`translate(${P[n][0]} ${P[n][1]}) scale(${k})`);for(const f in FK)FK[f].setAttribute("transform",`translate(${FAC[f][0]} ${FAC[f][1]}) scale(${k*.92})`)}
 const scr=(x,y)=>{const s=cw/v.w,h=v.w*ch/cw;return[(x-(v.cx-v.w/2))*s,(y-(v.cy-h/2))*s]};
 function size(){cw=box.clientWidth||1;ch=box.clientHeight||1;clampV();clampO(tg);apply()}
 new ResizeObserver(size).observe(box);
